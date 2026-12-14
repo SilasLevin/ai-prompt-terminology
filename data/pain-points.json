@@ -1,0 +1,968 @@
+{
+  "groups": [
+    {
+      "domainId": "prompt-engineering",
+      "title": "01 · 通用对话、写作与逻辑表达痛点",
+      "items": [
+        {
+          "id": "pp-pe-01",
+          "pain": "AI 一上来就拍脑袋给结论，逻辑跳步还经常算错",
+          "sayInstead": "请先规划后作答（Plan-and-Solve），并按思维链（Chain-of-Thought）分步推导：先列出已知条件与隐含前提，再逐行展开中间计算，最后核验边界并给出结论。",
+          "termIds": [
+            "pe-chain-of-thought",
+            "pe-plan-then-execute"
+          ],
+          "why": "把隐式猜测强行展开为可见草稿纸与解题蓝图，大幅压缩跳步与算术失误空间。"
+        },
+        {
+          "id": "pp-pe-02",
+          "pain": "遇到多方案权衡的难题，AI 顺着第一个念头一条路走到黑，不比较其他解法",
+          "sayInstead": "请用思维树（Tree-of-Thoughts）并行构想 3 条差异化路径，对每条路径评估收益、成本与失效风险后剪枝淘汰，并用多维对比矩阵呈现最终收敛推荐。",
+          "termIds": [
+            "pe-tree-of-thoughts",
+            "pe-comparison-matrix"
+          ],
+          "why": "打破单线自回归惯性，强制模型先做横向分支探索与淘汰对比，再收敛到最优解。"
+        },
+        {
+          "id": "pp-pe-03",
+          "pain": "任务太大太杂，直接丢给 AI 要么漏掉一半需求，要么写得虎头蛇尾",
+          "sayInstead": "请先进行问题分解（Problem Decomposition），按依赖关系拆成 3–5 个低耦合子任务与交付标准；我们采用分步确认门禁，每完成一个阶段先等我确认再推进下一阶段。",
+          "termIds": [
+            "pe-problem-decomposition",
+            "pe-stepwise-gating"
+          ],
+          "why": "降低单轮生成的认知负载，通过阶段门禁及时纠偏，避免整篇写歪后全盘返工。"
+        },
+        {
+          "id": "pp-pe-04",
+          "pain": "AI 给的分析全是陈词滥调和流行套话，没有触及问题底层的真实约束",
+          "sayInstead": "请抛开行业惯例，用第一性原理（First-Principles Thinking）回归最底层的物理/经济/用户约束重新推导，并按 MECE 原则（相互独立、完全穷尽）归类核心变量。",
+          "termIds": [
+            "pe-first-principles",
+            "pe-mece-principle"
+          ],
+          "why": "切断对高频经验套话的路径依赖，同时用 MECE 框架确保拆解既不重不漏又直击本质。"
+        },
+        {
+          "id": "pp-pe-05",
+          "pain": "写完方案让 AI 提意见，它只顾着礼貌夸奖附和，根本挑不出真正致命的硬伤",
+          "sayInstead": "请切换为红队对抗 / 魔鬼代言人（Red-Teaming）视角，假设这份方案在半年后彻底失败，用反事实推理倒推 5 个最致命的脆弱假设与失效链条，禁止客套赞美。",
+          "termIds": [
+            "pe-red-teaming",
+            "pe-counterfactual-reasoning"
+          ],
+          "why": "用显式对抗角色与失败倒推框架对冲模型的迎合倾向，逼出高含金量风险盲区。"
+        },
+        {
+          "id": "pp-pe-06",
+          "pain": "AI 第一遍给的初稿总差口气，想让它自己审稿精修又不想逐字比对改了哪",
+          "sayInstead": "请按自我批评与迭代精修（Self-Refine）执行两轮：先逐条列出初稿在论据密度、逻辑衔接与表达锐度上的缺陷，再输出定稿，并用差异对比输出（Diff）标明核心删改点。",
+          "termIds": [
+            "pe-self-refine",
+            "pe-diff-output"
+          ],
+          "why": "把“生成”与“审稿”解耦为独立步骤能显著拔高成稿质量，差异标注则让复核一目了然。"
+        },
+        {
+          "id": "pp-pe-07",
+          "pain": "用嘴解释半天想要的输出格式和独特文风，AI 还是按自己那套模板乱写",
+          "sayInstead": "请先剖析下面 2 篇参考范例的句式长短、信息颗粒度与叙事口吻，以此作为少样本示例（Few-Shot）与参考样本风格锚定，严格对齐其结构和节奏改写我的新内容。",
+          "termIds": [
+            "pe-few-shot",
+            "pe-style-anchoring"
+          ],
+          "why": "具体范例提供的隐式分布约束远胜抽象形容词，能让模型瞬间锁定目标格式与语感。"
+        },
+        {
+          "id": "pp-pe-08",
+          "pain": "AI 写出来的文章满屏“总而言之”“值得注意的是”“不仅如此”，翻译腔和 AI 味太冲",
+          "sayInstead": "请用去 AI 味 / 自然人话（Natural Voice）重写，并严格执行负向约束排除清单：禁用“值得注意的是、总而言之、综上所述、赋能、抓手、不仅如此”，改用短句、具体动词和日常口语衔接。",
+          "termIds": [
+            "pe-de-ai-tone",
+            "pe-negative-constraints"
+          ],
+          "why": "通过明确封杀高频机器连接词并指定句法替换策略，直接抑制模型默认的公文模板分布。"
+        },
+        {
+          "id": "pp-pe-09",
+          "pain": "面向外行讲课满嘴黑话听不懂，面向专业人士汇报又写得像入门科普",
+          "sayInstead": "请先设定角色为资深领域顾问，并进行受众画像校准：读者为「具备 5 年业务经验但非技术背景的决策者」，请匹配半正式商务语域，略去基础名词科普，直接聚焦投入产出与风险权衡。",
+          "termIds": [
+            "pe-audience-calibration",
+            "pe-register-formality",
+            "pe-persona"
+          ],
+          "why": "明确受众的前置知识基线与沟通语域，防止模型落入“过度浅白”或“术语轰炸”的两端。"
+        },
+        {
+          "id": "pp-pe-10",
+          "pain": "分析争议话题时，AI 要么各打五十大板毫无观点，要么一上来就偏激站队",
+          "sayInstead": "请分两步处理该议题：第一部分用多视角辩证分别以支持方、反对方与中立监管方陈述最强论据（钢人化而非稻草人）；第二部分切换为观点鲜明立场，基于限定条件给出明确判断与取舍依据。",
+          "termIds": [
+            "pe-objectivity-vs-stance",
+            "pe-multi-perspective"
+          ],
+          "why": "把“全面呈现分歧”与“做出有条件站队”拆开执行，既避免单边偏见又杜绝无用端水。"
+        },
+        {
+          "id": "pp-pe-11",
+          "pain": "写汇报材料、邮件或提案铺垫太长、绕来绕去，看了三段还不知道核心结论是啥",
+          "sayInstead": "请严格按金字塔结构（结论先行 / BLUF）重写：第一句直接抛核心结论与请求，随后用 SCQA（情境-冲突-问题-答案）或 PREP 框架分 3 条平行论据展开支撑。",
+          "termIds": [
+            "pe-pyramid-principle",
+            "pe-persuasion-frameworks"
+          ],
+          "why": "结论前置适配高管与快节奏阅读习惯，标准说服框架保证论点层层咬合不散架。"
+        },
+        {
+          "id": "pp-pe-12",
+          "pain": "写案例复盘、演讲稿或人物故事像干瘪的流水账清单，完全没有起伏和共情力",
+          "sayInstead": "请不要罗列要点，改用经典叙事弧线（现状铺垫→意外冲突→最低谷转折→破局领悟）重新编排，并将情感温度与共情层级控制在“真诚平实、克制不煽情”，通过细节画面带出情绪。",
+          "termIds": [
+            "pe-narrative-arc",
+            "pe-empathy-warmth"
+          ],
+          "why": "用冲突与转折曲线替代平铺列举，同时校准共情刻度，让文字有呼吸感而不流于矫情。"
+        },
+        {
+          "id": "pp-pe-13",
+          "pain": "抒情、评论或品牌文案用力过猛、形容词堆砌像廉价鸡汤，想要高级克制感",
+          "sayInstead": "请采用克制与留白式表达（Stylistic Restraint & Subtext）并提高信息密度：删去所有感叹号、排比煽情和直接点破主旨的说教句，只保留具体事实与白描细节，把判断留给读者体会。",
+          "termIds": [
+            "pe-restraint-subtext",
+            "pe-information-density"
+          ],
+          "why": "主动削减修饰词与情绪直白宣泄，利用“展示而非告知”制造余韵与专业高级感。"
+        },
+        {
+          "id": "pp-pe-14",
+          "pain": "写论文、综述或技术评估语气太武断，动不动“彻底证明”“绝对领先”，缺乏分寸",
+          "sayInstead": "请按学术严谨文风（Academic Rigor & Hedging）改写：区分“实证支持”“相关性暗示”与“推测假设”，使用恰当的限定词标明适用边界，并为每条关键事实标注逐句溯源引用编号。",
+          "termIds": [
+            "pe-academic-rigor",
+            "pe-inline-citation"
+          ],
+          "why": "引入学术缓和语（Hedging）与证据级别标注，消除夸大断言并显著提升可核验性。"
+        },
+        {
+          "id": "pp-pe-15",
+          "pain": "复杂底层原理讲得太干巴听不懂，想用生活化比喻讲透又怕类比失真产生误解",
+          "sayInstead": "请采用渐进式披露（先一句直觉总览，再展开机制细节）配合精准类比与具象化：给出一个贴切的生活化类比后，必须单独列出“该类比成立的对应点”以及“在哪些边界上类比会失效”。",
+          "termIds": [
+            "pe-analogy-metaphor",
+            "pe-progressive-disclosure"
+          ],
+          "why": "显式点明类比的失效边界，既借生活经验秒懂直觉，又防止把简化比喻误当成严格定义。"
+        },
+        {
+          "id": "pp-pe-16",
+          "pain": "要把 AI 输出导入程序、表格或自动化流程，它却总在前后加废话、字段名也每次乱变",
+          "sayInstead": "请严格按结构化 Schema / JSON 输出，并采用受控模板槽位填充：仅返回合法 JSON 对象，字段名、数据类型与枚举值严格锁死如下定义，禁止输出任何开场白、注释或多余解释。",
+          "termIds": [
+            "pe-structured-schema",
+            "pe-template-slot-filling"
+          ],
+          "why": "把自由文本收束为机器可解析的契约格式，避免下游解析崩溃或人工二次清洗。"
+        },
+        {
+          "id": "pp-pe-17",
+          "pain": "复杂排错、选型或操作指南写成长篇大段文字，实操时根本没法照着一步步落地",
+          "sayInstead": "请将方案输出为三种联动形态：先用文本图表化（Mermaid 流程图）画出决策树与条件分支，再附一份按步骤编号的可执行核对清单（Actionable Checklist），每项含明确通过标准。",
+          "termIds": [
+            "pe-decision-tree",
+            "pe-actionable-checklist",
+            "pe-diagram-as-code"
+          ],
+          "why": "把线性散文转化为分支路由图与勾选清单，让复杂判断变成零摩擦的按图索骥。"
+        },
+        {
+          "id": "pp-pe-18",
+          "pain": "明明给了参考材料，AI 还是偷偷掺杂自己的臆测，甚至一本正经胡编数据和引文",
+          "sayInstead": "请执行严格忠于上下文（Strict Groundedness）与显式拒答校准：仅依据我提供的材料作答，每条关键结论后附原文段落编号（逐句溯源引用）；若材料未提及，必须直接回答“材料未覆盖”并标注低置信度，严禁补全推测。",
+          "termIds": [
+            "pe-groundedness",
+            "pe-abstention-calibration",
+            "pe-inline-citation"
+          ],
+          "why": "为“不知道”赋予合法出口并强绑定原文锚点，从根源阻断模型靠参数记忆补洞的幻觉。"
+        },
+        {
+          "id": "pp-pe-19",
+          "pain": "提了一堆要求，AI 为了凑华丽文风把核心底线破了，还老遗漏极端情况或字数严重超标",
+          "sayInstead": "请严格区分硬性约束与软性偏好：【硬性约束】总字数锁死 400–500 字（粒度与篇幅预算）、必须完成边界条件枚举（空值/超限/冲突三类场景）；【软性偏好】尽量语言凝练。两者冲突时无条件满足硬性约束。",
+          "termIds": [
+            "pe-hard-vs-soft-constraints",
+            "pe-granularity-budget",
+            "pe-edge-case-enumeration"
+          ],
+          "why": "明确约束优先级与量化预算，避免模型在多目标拉扯中牺牲关键底线与极端场景。"
+        },
+        {
+          "id": "pp-pe-20",
+          "pain": "自己想法还很散，不知道怎么写提示词，一上来硬凑成稿又感觉创意被框死了",
+          "sayInstead": "请先用元提示词（Meta-Prompting）通过 3 个关键问题帮我补齐需求背景（渐进式上下文喂入）；接着明确区分发散探索与收敛定稿两阶段：先发散产出 8 个跨界方向不设限，待我挑中 2 个后再收敛打磨。",
+          "termIds": [
+            "pe-meta-prompting",
+            "pe-divergence-convergence",
+            "pe-progressive-context"
+          ],
+          "why": "让 AI 反向帮自己厘清需求并隔离“创意发散”与“挑剔收敛”，避免过早自我审查扼杀好点子。"
+        }
+      ]
+    },
+    {
+      "domainId": "study-docs-ppt",
+      "title": "02 · 文档精读、PPT 排版与学科学习痛点",
+      "items": [
+        {
+          "id": "pp-sd-01",
+          "pain": "扔给 AI 一篇几万字的长报告或论文，它总结得像泛泛的空洞目录，关键数据和结论全丢了",
+          "sayInstead": "请先给出 200 字以内的执行摘要（核心结论+关键量化指标+行动建议），再按信息去噪与高保真浓缩原则输出三层结构化大纲，保留所有关键数据、时间节点与限定条件，删去铺垫废话。",
+          "termIds": [
+            "sd-executive-summary",
+            "sd-hierarchical-outline",
+            "sd-lossless-compression"
+          ],
+          "why": "把高管速览层与高保真骨架层分开交付，避免过度抽象把真正有价值的硬核数字磨平。"
+        },
+        {
+          "id": "pp-sd-02",
+          "pain": "读完长文章觉得说得头头是道，却分不清哪些是事实论据、哪些是作者隐藏假设和漏洞",
+          "sayInstead": "请对全文执行论点-论据-隐含假设剥离，列出每条核心主张所依赖的证据强度与未明说前提；随后做批判性审读（Critical Reading），指出样本偏差、因果倒置或被忽略的反方变量。",
+          "termIds": [
+            "sd-claim-evidence-assumption",
+            "sd-critical-reading"
+          ],
+          "why": "把隐匿在流畅文笔里的论证链条拆开摊平，迅速识别真正扎实与站不住脚的部分。"
+        },
+        {
+          "id": "pp-sd-03",
+          "pain": "同时读好几份竞品报告或文献，观点互相打架，整理完笔记又忘了每条出自哪份原文",
+          "sayInstead": "请对这几份材料做跨文档综合对比：用矩阵标出共同共识、直接冲突点与各自独有补充，输出溯源式精读笔记（每条附文档名与章节锚点），并在文末提炼概念图谱与核心术语表。",
+          "termIds": [
+            "sd-cross-doc-synthesis",
+            "sd-anchored-reading-notes",
+            "sd-concept-map-glossary"
+          ],
+          "why": "用交叉对比取代逐篇平铺复述，配合原文锚点与术语表，让多源调研可直接复核引用。"
+        },
+        {
+          "id": "pp-sd-04",
+          "pain": "让 AI 写 PPT 大纲，出来的全是“背景介绍、现状分析、未来展望”这种套话目录，听众毫无记忆点",
+          "sayInstead": "请按 SCQA 汇报故事线（背景-冲突-核心问题-解决方案）重构整套 PPT 逻辑链；每一页必须使用结论式标题（Action Title），把“本页讲什么主题”改写为“观众看完必须记住的唯一核心判断”。",
+          "termIds": [
+            "sd-ppt-scqa-storyline",
+            "sd-ppt-action-title"
+          ],
+          "why": "用戏剧化冲突串联叙事并用结论句做标题，让听众哪怕只扫一眼顶栏就能抓住整场汇报主线。"
+        },
+        {
+          "id": "pp-sd-05",
+          "pain": "一页 PPT 塞满密密麻麻的小字，三四个观点挤在一块，观众根本不知道视线该先落哪",
+          "sayInstead": "请严格执行单页单一核心主张（One Idea Per Slide）：把多议题拆页，单页正文精简至 60 字以内，并明确视觉层级（1 个主焦点数字/结论+2–3 条次级支撑）与至少 35% 的版面留白与呼吸感。",
+          "termIds": [
+            "sd-ppt-one-idea-per-slide",
+            "sd-ppt-visual-hierarchy",
+            "sd-ppt-whitespace"
+          ],
+          "why": "PPT 是视觉辅助而非 Word 投影，砍掉冗余文字并留足呼吸空间才能立住第一视觉焦点。"
+        },
+        {
+          "id": "pp-sd-06",
+          "pain": "PPT 页面元素看着总觉得乱糟糟、对不齐，小标题和正文离得一样远分不清谁跟谁是一组",
+          "sayInstead": "请给出符合对齐与版面网格（如 12 栏网格+统一安全边距）的排版指令，并按亲密性与信息分组（Gestalt Proximity）规范间距：组内标题与说明紧密贴合（小间距），不同信息模块间拉大留白形成清晰视觉区隔。",
+          "termIds": [
+            "sd-ppt-alignment-grid",
+            "sd-ppt-proximity-grouping"
+          ],
+          "why": "人眼靠对齐线和间距远近自动归类信息，用好网格与亲密性哪怕不用装饰图形也能显专业。"
+        },
+        {
+          "id": "pp-sd-07",
+          "pain": "除了纯文字列表不知道怎么换页型，图表也花花绿绿像彩虹，核心趋势全被网格线淹没了",
+          "sayInstead": "请先根据各页逻辑关系匹配经典页型结构（对比用双栏、并列用三列卡片、演进用时间轴、因果用流程架构），再对数据页执行图表选型与降噪：删去冗余网格线与图例，仅用 1 种强调色高亮核心数据系列并直接标注数值。",
+          "termIds": [
+            "sd-ppt-layout-archetypes",
+            "sd-ppt-chart-declutter"
+          ],
+          "why": "让版型本身承载逻辑关系，通过去噪和高亮主线让数据图在 3 秒内传递清晰结论。"
+        },
+        {
+          "id": "pp-sd-08",
+          "pain": "PPT 页面精简完很清爽，但上台演讲容易忘词或干念屏幕，翻到下一页时转场生硬",
+          "sayInstead": "请保持页面仅留关键词与结论式标题，同时为每页配套撰写口语化逐字稿与页间过渡词（Speaker Notes & Narrative Bridges）：包含开场钩子、展开案例，以及一句自然引出下一页问题的承上启下衔接语。",
+          "termIds": [
+            "sd-ppt-speaker-notes",
+            "sd-ppt-action-title"
+          ],
+          "why": "将“屏幕上看的精简骨架”与“嘴里讲的丰富血肉”分离，并通过页间桥接词让整场演讲如丝顺滑。"
+        },
+        {
+          "id": "pp-sd-09",
+          "pain": "自学或写作业卡壳时一问 AI，它直接把完整解答甩出来，看懂了但自己合上书还是不会做",
+          "sayInstead": "请开启苏格拉底式引导与脚手架式渐进提示（Instructional Scaffolding）：严禁直接给出最终答案或完整推导，先问我当前卡在哪一步，每次只给一级渐进线索（方向提示→关键定理→局部突破），等我尝试后再推进。",
+          "termIds": [
+            "sd-socratic-tutoring",
+            "sd-scaffolding-hints"
+          ],
+          "why": "保护大脑主动提取与建构的黄金摩擦区，用逐级提示替代包办代答，防止陷入“看懂幻觉”。"
+        },
+        {
+          "id": "pp-sd-10",
+          "pain": "知识点背完过两天就忘，自以为掌握了结果换道变形题就完全答不上来",
+          "sayInstead": "请用费曼以教代学配合主动回忆与变式自测（Active Recall）：先由我用自己的话向你讲解这个概念，请你扮演挑剔的初学者追问我没讲透的漏洞；随后基于薄弱点生成 3 道由浅入深的变式自测题。",
+          "termIds": [
+            "sd-feynman-technique",
+            "sd-active-recall"
+          ],
+          "why": "强迫知识从被动识别转为输出重构与变式迁移，能立刻暴露伪理解并大幅延长记忆留存。"
+        },
+        {
+          "id": "pp-sd-11",
+          "pain": "同类题目反复出错找不到病根，学了新学科公式也全是孤立碎片，串不成知识体系",
+          "sayInstead": "请先对我这几道错题做错因归类与元认知诊断（区分概念误解、条件漏看、策略误选还是粗心计算），再用直觉到形式化阶梯与心智模型迁移，帮我把这个新概念锚定到我已掌握的旧知识框架上。",
+          "termIds": [
+            "sd-error-taxonomy-diagnosis",
+            "sd-mental-model-transfer",
+            "sd-intuition-to-formalism"
+          ],
+          "why": "精准定位错因类型比盲目刷题更提分，借助旧心智模型迁移则能把孤立知识点织成稳固网络。"
+        },
+        {
+          "id": "pp-sd-12",
+          "pain": "学微积分只背了一堆导数积分公式，脑子里完全想象不出极限、微元和曲率到底在干嘛",
+          "sayInstead": "请按直觉到形式化阶梯，用几何直觉可视化与极限微元的动态阐释来讲解这个微积分概念：先描述图形上如何“无限切分再逼近累加”的动态画面，再解释每个符号对应的几何量，最后才落到严格 ε-δ 或公式定义。",
+          "termIds": [
+            "sd-math-geometric-intuition",
+            "sd-math-limit-infinitesimal",
+            "sd-intuition-to-formalism"
+          ],
+          "why": "先建立动态几何画面感再映射形式符号，能彻底告别死记硬背公式的枯燥与遗忘。"
+        },
+        {
+          "id": "pp-sd-13",
+          "pain": "看高数教材或证明题解析，动不动一句“易得”“显然”直接跳三步，卡死在中间死活看不懂",
+          "sayInstead": "请对这段数学证明做推导跳步逐行补全（Proof Gap Unfolding）：把所有省略的代数变形、放缩技巧与所引定理逐行写全；同时做定理前提与反例边界剖析，逐一说明若删去某个前置条件会举出什么反例。",
+          "termIds": [
+            "sd-math-step-unfolding",
+            "sd-math-conditions-counterexamples"
+          ],
+          "why": "补齐隐性代数桥梁消除卡壳，用反例边界验证则能真正吃透定理为何必须要求那些前提。"
+        },
+        {
+          "id": "pp-sd-14",
+          "pain": "线性代数矩阵乘法、特征值和分解算得头晕眼花，只懂机械套步骤，考试稍微变形就挂",
+          "sayInstead": "请用线性变换与空间几何视角解释该矩阵运算（基向量如何旋转、拉伸或降维投影），再讲清特征值与矩阵分解直觉（哪些方向只缩放不偏转）；最后按母题归类提炼解题套路，并生成 3 道控制变量递增难度的变式题。",
+          "termIds": [
+            "sd-linalg-linear-transformation",
+            "sd-linalg-eigen-decomposition",
+            "sd-math-archetype-variants"
+          ],
+          "why": "把枯燥数表还原为空间几何动作，配合母题与受控变式训练，实现从“会算”到“通解”的跃迁。"
+        },
+        {
+          "id": "pp-sd-15",
+          "pain": "写英文文章语法虽然没错，但读起来一股中式直译味，通篇只会反复用 good、very、important",
+          "sayInstead": "请对这段英文做中式英语地道改写（Chinglish-to-Idiomatic）与写作词汇升级与语篇衔接：逐句给出“直译病灶诊断→自然地道表达→学术/商务升级版”三档对照，并优化句间指代与逻辑衔接词，不要堆砌生僻大词。",
+          "termIds": [
+            "sd-en-chinglish-to-idiomatic",
+            "sd-en-lexical-cohesion"
+          ],
+          "why": "通过三档对比看清中英文思维差异与地道搭配，避免只替换生僻同义词导致的怪异拼凑。"
+        },
+        {
+          "id": "pp-sd-16",
+          "pain": "查词典发现好几个英文词中文翻译都一样不知道用哪个；读英文论文遇五行长难句直接看晕",
+          "sayInstead": "请对这组近义词做语境化近义词辨析（按正式度、褒贬色彩、高频固定搭配与典型误用例句横向对比）；对下方英文长难句执行主干与从句拆解，用缩进树剥离主谓宾核心与各级修饰从句后再做顺畅意译。",
+          "termIds": [
+            "sd-en-contextual-nuance",
+            "sd-en-sentence-parsing"
+          ],
+          "why": "脱离中文单字标签进入语境搭配维度，并用句法树拆解多层嵌套，彻底破除长难句恐惧。"
+        },
+        {
+          "id": "pp-sd-17",
+          "pain": "找 AI 练英语阅读不是太简单就是生词满屏劝退，练口语时 AI 老打断我批改语法让人张不开嘴",
+          "sayInstead": "请按分级难度校准（Comprehensible Input / i+1）把这篇材料改写到「我能看懂 85%–90%、仅含约 10% 目标新词」的水平；接下来做情景角色扮演，采用隐性纠偏（Recast）：对话中先自然用更地道的表达复述承接我的意思，每 5 轮结束后再统一集中总结改进点。",
+          "termIds": [
+            "sd-en-comprehensible-input",
+            "sd-en-roleplay-recast"
+          ],
+          "why": "锁定 i+1 黄金挑战区保证可持续输入，用隐性重述保持口语流利度与自信心而不打断思维。"
+        },
+        {
+          "id": "pp-sd-18",
+          "pain": "学 C 语言指针、二级指针和数组名总是绕晕，函数里改了形参出来发现实参根本没变",
+          "sayInstead": "请用内存四区与指针指向图解（ASCII 内存地址盒+指向箭头）画出这段 C 代码中每个变量与指针的地址和存值，并结合值传递与指针传递辨析，说明为什么传入副本无法改写外部变量以及传一级/二级指针的本质区别。",
+          "termIds": [
+            "sd-c-memory-pointer-model",
+            "sd-c-pass-by-value-vs-pointer"
+          ],
+          "why": "把抽象的星号与取地址符号落地成可视化的内存格子与地址副本模型，一眼看穿传值传址机制。"
+        },
+        {
+          "id": "pp-sd-19",
+          "pain": "C 程序莫名其妙段错误（Segmentation Fault）或输出随机乱码，换个编译器表现还不一样",
+          "sayInstead": "请结合函数栈帧与生命周期追踪（进栈/出栈销毁时机）与未定义行为（UB）排查审计这段 C 代码：重点检查返回局部栈变量地址、悬空/野指针解引用、数组越界、未初始化读取和有符号溢出，说明为何它“偶尔凑巧能跑”却极其危险。",
+          "termIds": [
+            "sd-c-stack-frame-lifetime",
+            "sd-c-undefined-behavior"
+          ],
+          "why": "直接切中 C 语言最隐蔽的栈销毁与 UB 雷区，理解“没崩不等于正确”的底层运行真相。"
+        },
+        {
+          "id": "pp-sd-20",
+          "pain": "C 代码跑出怪结果，不想让 AI 直接帮我写完答案，想自己看懂循环每步怎么走并避开超时和漏洞",
+          "sayInstead": "请不要直接贴修复后完整代码，改为渐进式调试线索提示（先指明可疑函数或边界输入）；同时用一组小输入带我做手写状态表推演（Dry-Run Tracing），逐轮列出索引与指针变化；修通后再按防御性底层编码与复杂度直觉审查判空、释放配对与时间空间复杂度。",
+          "termIds": [
+            "sd-c-hint-based-debugging",
+            "sd-c-dry-run-tracing",
+            "sd-c-defensive-complexity"
+          ],
+          "why": "手写状态表能把脑内模糊循环彻底透明化，渐进线索+防御审计同时练就排错力与工程直觉。"
+        }
+      ]
+    },
+    {
+      "domainId": "coding-ui-ux",
+      "title": "03 · AI 编程、产品需求与 UI/UX 设计痛点",
+      "items": [
+        {
+          "id": "pp-ui-01",
+          "pain": "AI 写的网页元素挤成一团、左右参差不齐，切到手机端直接横向溢出排版崩坏",
+          "sayInstead": "请基于 12 栏栅格系统（12-Column Grid）与 8px 间距韵律系统（8pt Scale，如 8/16/24/32px）构建页面骨架，并按响应式断点（Mobile/Tablet/Desktop）写明每档栏数折叠与流式排版规则，杜绝任意像素魔数与横向溢出。",
+          "termIds": [
+            "ui-12-column-grid",
+            "ui-responsive-breakpoints",
+            "ui-spacing-scale-8pt"
+          ],
+          "why": "用栅格轨道、倍距韵律与断点契约取代自由发挥，直接消除散乱间距与移动端错位。"
+        },
+        {
+          "id": "pp-ui-02",
+          "pain": "想做现代产品官网或数据看板那种错落精致的功能卡片墙，AI 却只会排呆板的等宽方格",
+          "sayInstead": "请采用 Bento 便当盒布局（Bento Grid）设计功能展示区：通过跨行跨列的大中小卡片组合建立视觉节奏，并结合 Z 型（落地页）或 F 型（内容仪表盘）浏览动线，把核心指标与主行动按钮锚定在首屏黄金落点。",
+          "termIds": [
+            "ui-bento-grid",
+            "ui-f-z-reading-patterns"
+          ],
+          "why": "用非对称模块化网格与自然视线动线结合，让信息主次瞬间拉开，告别平庸均分格子。"
+        },
+        {
+          "id": "pp-ui-03",
+          "pain": "中后台或文档页一往下滚，顶部工具条和左侧目录全飞走了，找导航还得滚回最上面",
+          "sayInstead": "请实现经典侧边栏与圣杯布局（Sidebar & Holy Grail）：左侧导航栏可折叠且独立滚动，主内容区流畅滚动，同时对顶栏与长表格表头应用粘性定位（Sticky Positioning / Fixed Header），并妥善处理 z-index 与锚点滚动偏移。",
+          "termIds": [
+            "ui-sidebar-holy-grail",
+            "ui-sticky-fixed-header"
+          ],
+          "why": "精准指定固定与粘性滚动作业区，避免长页面中迷失导航上下文或出现遮挡锚点的常见毛病。"
+        },
+        {
+          "id": "pp-ui-04",
+          "pain": "卡片图片或笔记长短不一，普通网格排出来每行下面留一大片空洞，数据一多加载还卡顿",
+          "sayInstead": "请对高度不一的图文卡片采用瀑布流布局（Masonry Layout）紧密拼合纵向空间；列表加载策略请按场景选用分页器（需精准跳转与回溯的后台/检索）或无限滚动加返回顶部锚点（沉浸式浏览流），避免混用导致页脚永远点不到。",
+          "termIds": [
+            "ui-masonry-layout",
+            "ui-pagination-vs-infinite"
+          ],
+          "why": "瀑布流消除不等高留白空洞，显式选定分页或无限加载则避免交互预期与技术实现冲突。"
+        },
+        {
+          "id": "pp-ui-05",
+          "pain": "点个编辑或查看说明，AI 动不动全屏弹出一个沉重居中弹窗，把后面的参考数据全遮死了",
+          "sayInstead": "请区分浮层组件职责：仅高危二次确认用居中模态框（Modal）；需要对照主页面信息编辑详情时改用右侧侧滑抽屉（Slide-Over Drawer）；轻量交互操作区用气泡卡片（Popover），纯一两句静态解释才用文字提示（Tooltip）。",
+          "termIds": [
+            "ui-modal-vs-drawer",
+            "ui-popover-vs-tooltip"
+          ],
+          "why": "按打断程度与信息承载量精确选型，防止滥用全屏模态框打断用户上下文与工作流。"
+        },
+        {
+          "id": "pp-ui-06",
+          "pain": "多层级后台或知识库点进去就迷路不知道在哪一层，高频老用户找常用功能还得层层点菜单",
+          "sayInstead": "请搭配面包屑导航（显示层级路径）与标签页（同级视图切换）构建清晰位置感，并为桌面端高频用户增加全局命令面板（Command Palette，支持 Ctrl/Cmd+K 唤起与模糊搜索直达操作）。",
+          "termIds": [
+            "ui-breadcrumbs-tabs",
+            "ui-command-palette"
+          ],
+          "why": "面包屑+标签页解决空间迷航，命令面板则让重度用户实现手不离键盘的秒级跳转。"
+        },
+        {
+          "id": "pp-ui-07",
+          "pain": "接口慢时整页白屏闪跳，搜索无结果或初次进入时留一大片死白空白，用户以为页面挂了",
+          "sayInstead": "请为异步列表补全骨架屏（Skeleton Screen）占位，严格对齐真实卡片尺寸防止布局偏移（CLS）；同时设计友好的空状态（Empty State），包含简洁说明插图/图标、原因提示以及一键新建或重置筛选的引导按钮。",
+          "termIds": [
+            "ui-skeleton-loading",
+            "ui-empty-state"
+          ],
+          "why": "骨架屏显著降低主观等待焦虑，有行动引导的空状态把死胡同变成转化与新手上手入口。"
+        },
+        {
+          "id": "pp-ui-08",
+          "pain": "保存成功、系统报错、表单填错全都被 AI 塞成原生弹窗或干巴巴红字，极度打断体验",
+          "sayInstead": "请分层设计消息反馈：操作成功等瞬时弱提醒用自动消失的轻提示（Toast）；账号异常或服务降级等持续高优告警用页面顶部全局横幅（Alert Banner）；表单采用渐进式行内校验（Inline Validation，失焦校验、修改时实时消除报错）。",
+          "termIds": [
+            "ui-toast-vs-banner",
+            "ui-inline-form-validation"
+          ],
+          "why": "按消息持久度与紧急度分流提示载体，表单行内即时反馈大幅减少提交后返工挫败感。"
+        },
+        {
+          "id": "pp-ui-09",
+          "pain": "AI 默认生成的界面一股廉价蓝紫渐变配粗重阴影的“模板味”，想要高级耐看的专业质感",
+          "sayInstead": "请抛弃默认花哨渐变，采用极简主义或瑞士国际网格风（清晰字号对比、克制中性纸感底色+单一主强调色），并用扁平化 2.0 与海拔阴影（微妙分层阴影+1px 柔和描边）表达前景卡片层级。",
+          "termIds": [
+            "ui-minimalism",
+            "ui-swiss-typography",
+            "ui-flat-2-elevation"
+          ],
+          "why": "用具体设计流派与海拔阴影层级取代抽象的“高级感”，一举抹掉千篇一律的 AI 默认皮肤。"
+        },
+        {
+          "id": "pp-ui-10",
+          "pain": "想做辨识度强的个性风格（如通透浮层感或潮流独立站），说“酷一点”却画得土气杂乱",
+          "sayInstead": "请明确锁定视觉流派：若做轻盈通透浮层，应用毛玻璃拟态（Glassmorphism，背景模糊+半透明高光边框+保证文字对比度）；若做强烈个性张力，应用新粗野主义（Neo-Brutalism，粗黑实线边框+高饱和撞色+硬偏移阴影），切勿混搭多种风格。",
+          "termIds": [
+            "ui-glassmorphism",
+            "ui-neo-brutalism"
+          ],
+          "why": "给出具备明确 CSS 视觉特征的流派术语，避免风格混血导致视觉语言自相矛盾。"
+        },
+        {
+          "id": "pp-ui-11",
+          "pain": "代码里到处写死十六进制颜色，一切换暗黑模式就满屏刺眼白块或灰字糊在黑底上看不清",
+          "sayInstead": "请抽离全部样式常量为设计令牌（Design Tokens，CSS 变量），并按暗黑模式与语义化色阶命名（如 bg-surface、text-secondary、border-subtle 而非写死 white/gray）；所有正文与控件配色必须满足无障碍对比度 WCAG AA 标准（正文 ≥ 4.5:1）。",
+          "termIds": [
+            "ui-design-tokens",
+            "ui-dark-mode-semantic",
+            "ui-wcag-accessibility"
+          ],
+          "why": "语义化令牌让主题切换变成一套变量映射，WCAG 量化门槛从机制上兜底暗色模式可读性。"
+        },
+        {
+          "id": "pp-ui-12",
+          "pain": "按钮点上去毫无手感，悬停、禁用、加载中长得一模一样，用键盘 Tab 切焦点完全看不见选到哪",
+          "sayInstead": "请为所有可交互控件补全完整交互态覆盖（Default / Hover / Active / Focus-Visible / Disabled / Loading），加入细腻克制的微交互反馈（按压微缩、图标状态切换），并落实键盘可达性与焦点管理（Tab 顺序、弹窗焦点陷阱、Esc 关闭）。",
+          "termIds": [
+            "ui-interactive-states",
+            "ui-micro-interactions",
+            "ui-keyboard-focus-a11y"
+          ],
+          "why": "交互态闭环和清晰焦点环是“能用的 Demo”与“趁手产品”的分水岭。"
+        },
+        {
+          "id": "pp-ui-13",
+          "pain": "界面动效匀速移动像僵硬的机器人，点个赞或切换开关还要干等半秒接口返回才变色",
+          "sayInstead": "请替换生硬的 linear 线性动画，按入场减速、退场加速原则使用自然缓动曲线（cubic-bezier）或轻弹簧物理动效（控制在 150–300ms 内，尊重 prefers-reduced-motion）；对点赞、收藏等高频轻量操作采用乐观更新（Optimistic UI），先即时响应并在请求失败时优雅回滚提示。",
+          "termIds": [
+            "ui-easing-curves",
+            "ui-optimistic-ui"
+          ],
+          "why": "符合直觉物理惯性的缓动曲线配合零延迟乐观更新，能让产品体感速度提升一个量级。"
+        },
+        {
+          "id": "pp-ui-14",
+          "pain": "搜索框每敲一个字母就狂发十几个接口请求，或者监听滚动与拖拽事件把浏览器卡成幻灯片",
+          "sayInstead": "请区分高频事件治理策略：搜索联想与输入框自动保存使用防抖（Debounce，停止输入 300ms 后仅触发末次请求，并取消过期竞态请求）；滚动吸顶、窗口缩放与拖拽位置计算使用节流（Throttle，按固定帧间隔匀速采样）。",
+          "termIds": [
+            "ui-debounce-throttle"
+          ],
+          "why": "对症选用防抖与节流，既避免接口风暴与竞态覆盖，又保证连续交互动画丝滑不掉帧。"
+        },
+        {
+          "id": "pp-ui-15",
+          "pain": "组件里堆满 isLoading、isError、isEmpty、isSuccess 布尔开关，经常冒出“边转圈边报错”的幽灵状态",
+          "sayInstead": "请用有限状态机（Finite State Machine）替代零散布尔标志位：显式枚举互斥状态（idle / loading / success / empty / error）及合法事件转移表，确保任意时刻页面只处于唯一合法状态并覆盖所有异常态闭环。",
+          "termIds": [
+            "ui-state-machine"
+          ],
+          "why": "用互斥状态枚举消灭指数级布尔组合爆炸，从数据结构根源杜绝不可能的界面幽灵态。"
+        },
+        {
+          "id": "pp-ui-16",
+          "pain": "两句话提个开发需求，AI 要么自作聪明加一堆没用的花哨功能，要么写完和预期完全两码事",
+          "sayInstead": "动手写代码前，请先把需求收口为 MVP 最小可行范围（显式列出本期必做与本期不做清单），并将核心流程写为用户故事与可测试验收标准（Given-When-Then 格式 AC），确认无歧义后再进入编码。",
+          "termIds": [
+            "dev-user-story-ac",
+            "dev-mvp-scoping"
+          ],
+          "why": "把模糊愿望翻译成可验收的 Given-When-Then 边界，堵住过度设计与理解偏差的源头。"
+        },
+        {
+          "id": "pp-ui-17",
+          "pain": "AI 把 UI 渲染、业务规则、接口请求和状态拷贝全揉进一个上千行大文件，改一处炸三处、数据还不同步",
+          "sayInstead": "请按高内聚低耦合与关注点分离（SoC）拆分架构：将纯数据请求、业务领域逻辑与展示组件解耦到独立模块；并坚持单一数据源（SSOT），所有派生展示值通过计算实时推演而非维护多份容易打架的冗余副本。",
+          "termIds": [
+            "dev-cohesion-coupling",
+            "dev-separation-of-concerns",
+            "dev-single-source-of-truth"
+          ],
+          "why": "清晰职责分层与唯一真相源能大幅降低变更爆炸半径，消灭页面多处数据不同步的顽疾。"
+        },
+        {
+          "id": "pp-ui-18",
+          "pain": "只想把一段臃肿难读的老代码整理干净，AI 却擅自推倒重写，把好端端的线上边界逻辑全改丢了",
+          "sayInstead": "本次严格执行重构（Refactoring）而非重写（Rewriting）：在保持全部外部行为、接口签名与边界逻辑 100% 不变的前提下，仅小步消除代码异味（过长函数、深层嵌套、重复分支）以提升可读性，严禁顺带改动业务语义。",
+          "termIds": [
+            "dev-refactor-vs-rewrite",
+            "dev-code-smell-readability"
+          ],
+          "why": "明确划定“不改外在行为”的重构红线，防止 AI 借整理之名偷偷丢掉隐蔽的历史兼容逻辑。"
+        },
+        {
+          "id": "pp-ui-19",
+          "pain": "修 Bug 时 AI 靠猜蒙着改，修完这个把旧功能弄崩了，接口双击还会触发重复提交扣款",
+          "sayInstead": "请先做根因定位与最小复现（Minimal Repro），给出证据链确认真正病灶再动代码；采用测试驱动与回归保护（先写必败单测锁定该 Bug，修复至全绿）；对提交与写接口落实接口幂等与并发安全（幂等键/防重锁/状态机防并发覆盖）。",
+          "termIds": [
+            "dev-rca-minimal-repro",
+            "dev-tdd-regression",
+            "dev-idempotency-concurrency"
+          ],
+          "why": "最小复现+回归单测让排错从玄学碰运气变成闭环工程，幂等设计则兜底真实网络下的重复触发。"
+        },
+        {
+          "id": "pp-ui-20",
+          "pain": "前后端字段类型老对不上、一遇空值就白屏崩溃，或者没测过性能 AI 就先写一堆晦涩的过早优化",
+          "sayInstead": "请贯彻契约优先与类型安全（先锁死 Schema/接口类型定义并在边界做运行时校验），辅以防御性编程与优雅降级（空值兜底、错误边界与离线/超时回退）；性能优化必须坚持性能剖析驱动优化（先测出真实瓶颈热点数据再定向优化，禁止盲目炫技）。",
+          "termIds": [
+            "dev-contract-type-safety",
+            "dev-defensive-graceful",
+            "dev-profile-before-optimize"
+          ],
+          "why": "强类型契约+边界降级把线上白屏扼杀在编译与入口层，数据剖析则防止为了微弱收益牺牲可维护性。"
+        }
+      ]
+    },
+    {
+      "domainId": "visual-image-video",
+      "title": "04 · AI 图像与视频生成控图运镜痛点",
+      "items": [
+        {
+          "id": "pp-vis-01",
+          "pain": "AI 画出来的图老把主体死板杵在正中间、四周塞得满满当当，毫无海报级呼吸感",
+          "sayInstead": "请使用三分法构图（rule of thirds）将主体置于右侧三分线交点，左侧保留大面积干净的负空间留白（generous negative space）用于视觉呼吸或排版，并明确锁定 16:9 电影宽画幅（16:9 widescreen framing）。",
+          "termIds": [
+            "vis-rule-of-thirds",
+            "vis-negative-space",
+            "vis-aspect-ratio"
+          ],
+          "why": "打破扩散模型默认居中构图的训练集均值偏置，用画幅比例与留白瞬间拉出商业设计感。"
+        },
+        {
+          "id": "pp-vis-02",
+          "pain": "画面扁平得像贴在墙上的二维贴纸，一眼扫过去没有纵深空间，也不知道视线该看哪",
+          "sayInstead": "请构建前中后景纵深层次（layered foreground, midground, background depth），利用自然门框或树枝做框架式构图（frame within a frame），并借助延伸的道路/光影引导线（leading lines）将视线自然汇聚到中景主体。",
+          "termIds": [
+            "vis-leading-lines",
+            "vis-frame-within-frame",
+            "vis-depth-layers"
+          ],
+          "why": "用前景遮挡物与透视汇聚线人为制造三维空间线索，把平面画面瞬间“推深”出临场感。"
+        },
+        {
+          "id": "pp-vis-03",
+          "pain": "建筑与仪式感场景构图歪斜不够庄严，或者动作大片静态帧看着四平八稳毫无速度张力",
+          "sayInstead": "庄严建筑与对称美学请显式指定严格对称与中心构图（strict one-point symmetrical centered composition）；动感动作与冲突场景请改用对角线张力或黄金螺旋构图（dynamic diagonal composition），让主体与背景线条形成倾斜冲击力。",
+          "termIds": [
+            "vis-symmetry-center",
+            "vis-diagonal-golden"
+          ],
+          "why": "对称代表秩序与威严，对角线代表动能与失衡，明确构图几何骨架才能精准传递画面情绪。"
+        },
+        {
+          "id": "pp-vis-04",
+          "pain": "想要看清微表情或交代宏大环境，AI 给的景别老是半身不尴不尬，主体看着没气势也没代入感",
+          "sayInstead": "请精准指定景别（如极特写 extreme close-up 抓眼神，或大远景 extreme wide shot 衬宏大）与机位高低：低角度仰拍（low-angle shot）凸显压迫与英雄气势，高角度俯拍（high-angle shot）表现渺小孤立，对话或沉浸体验改用过肩镜头（over-the-shoulder）或第一人称视角（first-person POV）。",
+          "termIds": [
+            "vis-shot-scale",
+            "vis-high-low-angle",
+            "vis-ots-pov"
+          ],
+          "why": "景别与机位高度是镜头语言的语法核心，比抽象形容“有气势”“有代入感”精确十倍。"
+        },
+        {
+          "id": "pp-vis-05",
+          "pain": "悬疑惊悚镜头看着太安稳，背景杂物又太抢戏，视频里想把视线从前景切到后景却不知道咋写",
+          "sayInstead": "请用微倾的荷兰角（subtle Dutch angle）营造心理失衡与悬疑张力，配合大光圈浅景深焦外虚化（shallow depth of field, f/1.8 creamy bokeh）剥离杂乱背景；视频中需要转移叙事重点时，明确指定焦点转移（smooth rack focus from foreground object to background character）。",
+          "termIds": [
+            "vis-dutch-angle",
+            "vis-shallow-dof-bokeh",
+            "vis-rack-focus"
+          ],
+          "why": "倾斜地平线传递不安情绪，景深虚化与跟焦转移则像指挥棒一样牢牢牵引观众注意力。"
+        },
+        {
+          "id": "pp-vis-06",
+          "pain": "想拍宏伟空间透视却显得局促平淡，或想让人像与远处建筑/红日紧贴在一起却看着隔十万八千里",
+          "sayInstead": "需要夸张纵深与视觉冲击时指定 24mm 广角透视张力（24mm wide-angle perspective）；需要把远景高楼、群山或夕阳拉近贴合主体并柔和背景时，明确指定 135mm/200mm 长焦空间压缩（telephoto lens compression, 135mm）。",
+          "termIds": [
+            "vis-wide-vs-telephoto"
+          ],
+          "why": "焦段术语直接调用视觉模型对真实光学透视畸变与空间压缩的先验知识，远胜空洞的“拉近一点”。"
+        },
+        {
+          "id": "pp-vis-07",
+          "pain": "人像打光惨白平塌像证件照，或者深色场景下人物边缘和黑背景糊成一团分不开轮廓",
+          "sayInstead": "立体叙事人像请指定伦勃朗光（Rembrandt lighting，暗侧脸颊形成倒三角受光区），美妆通透感用蝴蝶光与柔光漫射（butterfly soft diffused light），同时在主体后侧叠加一道柔和轮廓逆光（subtle rim light / hair light）把发丝与肩线从暗背景中清晰勾勒出来。",
+          "termIds": [
+            "vis-rembrandt-lighting",
+            "vis-rim-backlighting",
+            "vis-butterfly-soft-light"
+          ],
+          "why": "精确指定主光形态与轮廓分离光，瞬间赋予面部雕塑立体感并解决暗场粘连问题。"
+        },
+        {
+          "id": "pp-vis-08",
+          "pain": "画面光线像死板的日光灯，氛围干瘪没有电影情绪，色彩平淡抓不住眼球",
+          "sayInstead": "请把时间锚定在黄金时刻或蓝调时刻（golden hour warm sunlight / blue hour twilight），加入穿过窗棂或薄雾的体积光丁达尔效应（volumetric god rays through dust/mist），并用冷暖互补色温撞色（warm amber tungsten key vs. cool teal-blue shadows）拉开影调情绪。",
+          "termIds": [
+            "vis-volumetric-godrays",
+            "vis-complementary-color-temp",
+            "vis-golden-blue-hour"
+          ],
+          "why": "特定自然时段光线、空气散射光柱与经典冷暖补色对比，是电影级氛围最立竿见影的三板斧。"
+        },
+        {
+          "id": "pp-vis-09",
+          "pain": "画面灰蒙蒙没反差，或者暗部死黑一片、物体贴地时缺少自然接触影看着像悬浮 P 上去的",
+          "sayInstead": "明亮清新商业片明确高调影调（high-key airy lighting），悬疑深沉氛围明确低调影调或强明暗对比（low-key / dramatic chiaroscuro）；同时强调环境光遮蔽与自然漫反射（realistic ambient occlusion contact shadows, subtle color bounce light），让物体稳稳“落”在地面与环境光中。",
+          "termIds": [
+            "vis-high-key-low-key",
+            "vis-chiaroscuro",
+            "vis-ambient-bounce-light"
+          ],
+          "why": "影调决定了整体黑白灰分布骨架，而接触阴影与环境漫反射是消除“抠图悬浮假感”的关键。"
+        },
+        {
+          "id": "pp-vis-10",
+          "pain": "生成的视频画面静止像 PPT，或者一写“镜头动起来”画面就天旋地转根本看不清主体",
+          "sayInstead": "单条短片只锁定 1 种清晰主运镜：递进情绪用缓慢推进镜头（slow steady dolly in），展示环境全景用匀速水平摇镜或垂直俯仰（smooth horizontal pan / tilt up），表现主角行进或产品立体感用稳态跟拍或半圈环绕（smooth tracking shot / gentle 90-degree orbit），避免叠加多种冲突运镜。",
+          "termIds": [
+            "vis-dolly-in-out",
+            "vis-pan-tilt",
+            "vis-tracking-orbit"
+          ],
+          "why": "给出标准影视运镜动词并坚持单镜头单一主运动，能大幅提升视频时空稳定性与观感克制。"
+        },
+        {
+          "id": "pp-vis-11",
+          "pain": "想拍主角突然震惊失神的强烈心理压迫感，或者纪实片太机械、商业片又抖得眼花",
+          "sayInstead": "刻画突如其来的心理冲击请指定希区柯克变焦（dramatic dolly zoom / vertigo effect，主体大小不变背景骤然拉伸）；纪实临场与紧张追逐选轻微手持呼吸感（subtle handheld camera shake），商业广告与优雅叙事选稳定器丝滑运动（smooth steadicam / gimbal glide）。",
+          "termIds": [
+            "vis-dolly-zoom",
+            "vis-handheld-vs-gimbal"
+          ],
+          "why": "镜头稳定性本身就是情绪语言，精准区分手持呼吸感与云台顺滑度可避免视听情绪错位。"
+        },
+        {
+          "id": "pp-vis-12",
+          "pain": "长镜头连贯感写不出来、场景切换生硬突兀，或者动作飞快一闪而过完全抓不住高光瞬间",
+          "sayInstead": "需要连贯沉浸空间感时指定无缝一镜到底（continuous unbroken long take）；跨场景转场借相似形态或动作写匹配剪辑（seamless match cut on shape/motion）；高光爆发瞬间用升格慢动作（120fps slow motion）拉长质感，表现云卷云舒或城市变迁则用延时摄影（time-lapse）。",
+          "termIds": [
+            "vis-long-take",
+            "vis-match-cut",
+            "vis-slowmo-timelapse"
+          ],
+          "why": "用剪辑衔接词与时间变速术语精确操控叙事节奏，让视频从“动起来的图”进化为“会讲故事的镜头”。"
+        },
+        {
+          "id": "pp-vis-13",
+          "pain": "AI 生成视频里人物动作突然瞬移穿模、脸和衣服越动越变形，塞了三个动作结果全糊了",
+          "sayInstead": "请坚持动作连续性与节奏留白（single clear continuous action with pacing beat）：5 秒镜头只描述 1 个起承转合完整的核心动作，前后留 0.5 秒稳定缓冲；同时用具体锚定特征锁死角色外观与服装细节（consistent character identity, unchanged outfit and lighting across frames）。",
+          "termIds": [
+            "vis-motion-continuity",
+            "vis-subject-consistency"
+          ],
+          "why": "视频模型在短窗口内塞入过多动作极易物理崩坏，精简动作密度并锁死外观锚点最稳妥。"
+        },
+        {
+          "id": "pp-vis-14",
+          "pain": "写实图和人像满屏光滑的“塑料蜡像感”与廉价数码锐化，一眼就被看出是 AI 生成假图",
+          "sayInstead": "请锚定电影感实拍写实（candid cinematic photorealism, 35mm documentary lens），补充 PBR 物理材质微细节（natural skin pores, fabric weave, subtle surface wear and micro-scratches），并叠加轻微胶片颗粒与高光晕染（fine 35mm analog film grain, subtle highlight halation），去掉完美磨皮感。",
+          "termIds": [
+            "vis-cinematic-realism",
+            "vis-pbr-material-micro",
+            "vis-film-grain-halation"
+          ],
+          "why": "“真实感”来自不完美的表面微糙度与光学胶片瑕疵，而非过度光滑锐利的塑料高光。"
+        },
+        {
+          "id": "pp-vis-15",
+          "pain": "玉石、肌肤、花瓣发死像硬泥块不透光，想要特色微缩立体或水墨意境却只会含糊喊好看一点",
+          "sayInstead": "表现肌肤、玉石、水果或蜡烛的温润透光务必加上次表面散射（realistic subsurface scattering, translucent glow）；风格层面直接锁定具体艺术流派锚点，如等距微缩立体箱庭（isometric 3D diorama cutaway）或新中式水墨留白（modern Chinese ink wash painting, wet ink bleed and generous Xuan paper whitespace）。",
+          "termIds": [
+            "vis-subsurface-scattering",
+            "vis-isometric-diorama",
+            "vis-ink-wash-guofeng"
+          ],
+          "why": "次表面散射点亮半透明材质生命力，精准美学流派词则直接激活对应构图、笔触与色彩体系。"
+        },
+        {
+          "id": "pp-vis-16",
+          "pain": "分镜连画时主角脸和衣服一直变，画面还老多出畸形手指、乱码文字，想突出的关键元素总被忽略",
+          "sayInstead": "跨图连画请复刻固定主体外观档案并声明主体与角色跨帧锁定（same character design sheet, identical face, hair, and outfit）；用视觉负向提示词排雷（negative: deformed hands, extra fingers, garbled text, watermark, plastic skin）；对容易漏画的细节做权重强调与分区域控图（如“前景右侧重点突出……”）。",
+          "termIds": [
+            "vis-subject-consistency",
+            "vis-negative-prompting",
+            "vis-attention-weighting"
+          ],
+          "why": "固定外观锚点守住一致性，负向排雷过滤常见畸变，空间与权重强调解决多元素注意力稀释。"
+        }
+      ]
+    },
+    {
+      "domainId": "ai-agents",
+      "title": "05 · AI Agent 与多步任务协作痛点",
+      "items": [
+        {
+          "id": "pp-ag-01",
+          "pain": "给 Agent 派一个复杂任务，它连全局都没想清就上来狂改文件，最后方向错了全得返工",
+          "sayInstead": "请先执行先规划后执行编排（Plan-and-Execute）：动手前先输出带完成判据（Definition of Done）的执行计划与 2–3 个阶段里程碑检查点，说明涉及文件与验收方式，经我审批确认后再按步实施。",
+          "termIds": [
+            "ag-plan-and-execute",
+            "ag-definition-of-done",
+            "ag-milestone-checkpoints"
+          ],
+          "why": "先对齐蓝图、完工标准与中途关卡，把高昂的代码/文件返工成本前置压缩到几行文本审阅阶段。"
+        },
+        {
+          "id": "pp-ag-02",
+          "pain": "多步骤任务 Agent 经常颠倒先后顺序漏做前置依赖，或者明明能并行干的活硬要慢慢串行排队",
+          "sayInstead": "请先做任务依赖拓扑拆分（Dependency DAG），明确标注哪些前置步骤必须串行完成，哪些互相独立、写入路径不冲突的子模块可通过并行分治与子代理委派（Parallel Subagents）同时推进并最后统一汇总校验。",
+          "termIds": [
+            "ag-dependency-dag",
+            "ag-parallel-subagents"
+          ],
+          "why": "用依赖有向图厘清串并行边界，既杜绝前置未就绪导致的报错，又成倍放大复杂任务的吞吐效率。"
+        },
+        {
+          "id": "pp-ag-03",
+          "pain": "遇到信息不明的排查或调研任务，Agent 憋着不调工具瞎猜，或者查完新报错也不懂得变通转向",
+          "sayInstead": "请按 ReAct 思考-行动-观察循环逐步推进：每一步先阐明假设，再调用外部检索与工具执行事实核验，严格依据真实观察结果通过条件分支与动态路由决定走主路径还是切换备选诊断路径，禁止跳过观测直接下结论。",
+          "termIds": [
+            "ag-react-loop",
+            "ag-conditional-routing",
+            "ag-rag-verification"
+          ],
+          "why": "把“猜想→实证→分支纠偏”钉成显式节奏，防止 Agent 脱离工具反馈陷入一厢情愿的惯性推理。"
+        },
+        {
+          "id": "pp-ag-04",
+          "pain": "Agent 根本没看清本地目录结构、操作系统、Shell 或依赖版本，张口就凭想象写错路径和命令",
+          "sayInstead": "请严格遵循只读探索优先与环境探测先于假设（Read-Only First & Probe Before Assume）：任何写操作前，先用只读工具核查目录树、运行时版本、配置文件与现有约定，确认实况后再生成命令和修改方案。",
+          "termIds": [
+            "ag-probe-before-assume",
+            "ag-read-only-first"
+          ],
+          "why": "几秒钟的只读环境探针即可消灭绝大多数因路径、系统语法或依赖差异引发的连锁报错。"
+        },
+        {
+          "id": "pp-ag-05",
+          "pain": "Agent 调工具时参数老传错格式，或者把高风险实验脚本直接跑在主工程目录里把环境污染了",
+          "sayInstead": "请严格遵守工具契约与结构化调用规范（校验必填字段、类型与路径边界，严禁拼接非法参数）；涉及实验性脚本、临时构建或未知外部代码时，一律在沙箱隔离环境或独立临时目录执行，验证无误后再同步到正式目录。",
+          "termIds": [
+            "ag-tool-contract",
+            "ag-sandbox-isolation"
+          ],
+          "why": "契约约束减少工具调用解析失败，隔离沙箱则把实验副作用锁在安全边界之内。"
+        },
+        {
+          "id": "pp-ag-06",
+          "pain": "批量改动或自动化脚本跑到一半失败，重试一次反而重复写入把数据搞花，想撤回还回不去",
+          "sayInstead": "所有修改脚本与多步操作必须满足幂等操作与可回滚设计（重复执行结果一致，改动前保留快照或明确逆向回滚步骤）；遇瞬时失败执行有上限的失败降级与退避重试，达到重试上限后回滚并完整上报现场。",
+          "termIds": [
+            "ag-idempotent-rollback",
+            "ag-graceful-retry-fallback"
+          ],
+          "why": "把“中途必然会出错”当成常态预设，用幂等与回滚兜底让自动化操作敢跑、敢重跑。"
+        },
+        {
+          "id": "pp-ag-07",
+          "pain": "多轮长任务越聊越长，Agent 逐渐忘掉最初的硬性规范和核心目标，越往后越跑偏",
+          "sayInstead": "请贯彻上下文工程并执行指令锚定与防目标漂移：在每阶段关键节点重申核心目标与红线约束；当会话历史变长或需要切换新对话时，立即生成结构化阶段摘要与无损交接文档（已完成项、关键决策、剩余清单、阻塞点）再继续。",
+          "termIds": [
+            "ag-instruction-anchoring",
+            "ag-handoff-compaction",
+            "ag-context-engineering"
+          ],
+          "why": "长上下文中段易出现注意力衰减，周期性重锚与高密度压缩交接能稳住全流程一致性。"
+        },
+        {
+          "id": "pp-ag-08",
+          "pain": "把整个项目无关文件全塞进去反而把 Agent 绕晕；换个新会话后，之前定好的规范它又全忘光了",
+          "sayInstead": "请按最小必要上下文原则仅加载与当前子任务直接相关的文件片段，剔除无关噪音；同时区分工作记忆与持久化记忆：把长期生效的项目规范、接口约定与进度状态写入仓库内的单一真相源文件（SSOT）持续同步，而非只靠聊天记录记忆。",
+          "termIds": [
+            "ag-minimal-context",
+            "ag-working-vs-persistent-memory",
+            "ag-ssot-maintenance"
+          ],
+          "why": "精简上下文提纯信噪比，将长期共识落盘为单一真相源则实现跨会话零失真记忆。"
+        },
+        {
+          "id": "pp-ag-09",
+          "pain": "还没征得我同意，Agent 就自作主张删文件、覆盖数据库、推送远程或调用外部付费接口",
+          "sayInstead": "请严格按自主权分级与最小权限高危门禁协作：只读检索与本地草稿可自主执行；凡涉及删除数据、覆盖不可逆文件、修改权限配置或对外发送请求等高危动作，必须触发人在回路审批（HITL），列出影响范围并等待我明确放行。",
+          "termIds": [
+            "ag-human-in-the-loop",
+            "ag-least-privilege-gate",
+            "ag-autonomy-levels"
+          ],
+          "why": "在“全放手怕出事”与“事事都弹窗烦死人”之间划出清晰分级红线，安全与效率兼得。"
+        },
+        {
+          "id": "pp-ag-10",
+          "pain": "需求里明明有两处关键歧义，Agent 不问一句就按自己猜的方向闷头干了半小时，结果全白费",
+          "sayInstead": "请严格遵守歧义先问再做（Clarify Before Act）：若发现需求存在影响架构或交付口径的关键未定项，先暂停动工，一次性列出最多 3 个直击要害的选择题（附你的默认推荐项与利弊），等我拍板再推进到下一里程碑。",
+          "termIds": [
+            "ag-clarify-before-act",
+            "ag-milestone-checkpoints"
+          ],
+          "why": "用 30 秒高信噪比澄清代替半小时盲目试错，且附上默认推荐能把用户的决策负担降到最低。"
+        },
+        {
+          "id": "pp-ag-11",
+          "pain": "只让 Agent 修一个小 Bug，它顺手把十几个无关文件全格式化、顺便“重构”了，Diff 根本没法审",
+          "sayInstead": "请强制开启防范围蔓延约束（Scope Guard）与最小变更集交付（Minimal Diff）：仅修改与当前问题直接因果相关的代码行，严禁顺手重排无关代码格式、重命名未涉及符号或私自附带需求外的“优化”。",
+          "termIds": [
+            "ag-scope-guard",
+            "ag-minimal-diff-delivery"
+          ],
+          "why": "最小变更集让人工 Code Review 一眼看清实质改动，大幅降低顺手改坏邻近模块的概率。"
+        },
+        {
+          "id": "pp-ag-12",
+          "pain": "Agent 遇到报错就陷入死循环，反复用同一套思路微调重跑十几次，白烧额度还越改越乱",
+          "sayInstead": "请设置防死循环与显式止损条件（Termination Guard）：同一类报错连续尝试修复不超过 3 次，且每次必须给出不同的根因假设；若第 3 次仍失败，立刻止损停止盲试，执行失败降级并整理报错日志、已排除假设与备选方案交给我裁决。",
+          "termIds": [
+            "ag-termination-guard",
+            "ag-graceful-retry-fallback"
+          ],
+          "why": "用硬性尝试上限和“禁止重复同假设”规则打破执念循环，避免无底洞消耗并保住现场干净。"
+        },
+        {
+          "id": "pp-ag-13",
+          "pain": "Agent 改完直接自信汇报“已完成”，我一运行发现连编译都过不了或者核心流程根本走不通",
+          "sayInstead": "交付前必须完成自动化闭环验证与端到端验收测试（E2E Acceptance）：先跑通构建、单测、Lint 及真实用户关键路径，并用自我审查清单逐条核对完成判据；最终汇报必须附带实测命令与真实通过输出，严禁凭脑补宣称已修好。",
+          "termIds": [
+            "ag-closed-loop-verification",
+            "ag-e2e-acceptance",
+            "ag-self-critique-reflection"
+          ],
+          "why": "把验收标准从“代码看着像对了”升级为“实跑全链路通过的客观证据”，根治虚假完工。"
+        },
+        {
+          "id": "pp-ag-14",
+          "pain": "长任务执行过程像黑盒不知道卡在哪，而且这次踩过的坑下次合作 Agent 照样重蹈覆辙",
+          "sayInstead": "长任务执行中请保持透明进度汇报与可观测性（每完成一阶段简报当前状态、已改文件、下一步与风险点）；任务收尾时做一次结构化复盘与规则沉淀（Postmortem），把本次踩坑根因提炼成 2–3 条可复用的避坑规则写入项目规范文档。",
+          "termIds": [
+            "ag-observability-reporting",
+            "ag-postmortem-distillation"
+          ],
+          "why": "过程可观测让人随时掌控节奏，复盘沉淀则把单次踩坑成本转化为团队长期复利资产。"
+        }
+      ]
+    }
+  ]
+}
